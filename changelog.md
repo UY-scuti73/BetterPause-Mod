@@ -1,3 +1,11 @@
+## v1.5.5
+- Updated changelog because I forgot.
+
+## v1.5.4
+- Fixed the bug that showed the update of levels pre 1.7 as "0.7"
+- Fixed the bug that left the better pause info on screen after the pause menu 
+was hidden. This fix is exclusive for Windows and Android.
+
 ## v1.5.3
 - Updated to geode 6.0.1 and GD 2.2091
 - Added y offset.
