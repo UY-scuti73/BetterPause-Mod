@@ -16,10 +16,6 @@ class $modify(MyPauseLayer, PauseLayer) {
     public:
     void customSetup() override;
 
-#if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_ANDROID)
-    void onToggleUI(CCObject* sender);
-#endif
-
     private:
     struct Params {
         GJFeatureState feature_state;
@@ -52,21 +48,6 @@ class $modify(MyPauseLayer, PauseLayer) {
         float y_offset;
         bool easterEggs;
         Config();
-    };
-
-    class assetManager {
-        public:
-        std::vector<CCNode*> children;
-        void add_child(CCNode* child, PauseLayer* parent) {
-            children.push_back(child);
-            parent->addChild(child);
-        }
-        void remove_all(PauseLayer* parent) {
-            for (auto child : children) {
-                parent->removeChild(child);
-            }
-            children.clear();
-        }
     };
 
     void setup(const Params& params, Config config);
@@ -105,7 +86,7 @@ class $modify(MyPauseLayer, PauseLayer) {
 
     public:
     struct Fields {
-        assetManager cur_assetManager;
+        CCNode* customContainer = nullptr;
     };
 };
 

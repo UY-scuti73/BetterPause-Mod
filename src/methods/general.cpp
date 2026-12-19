@@ -6,6 +6,9 @@ void MyPauseLayer::customSetup() {
 }
 
 void MyPauseLayer::better_setup() {
+    m_fields->customContainer = CCNode::create();
+    m_mainLayer->addChild(m_fields->customContainer);
+
     Config config = Config();
 
     auto playLayer = PlayLayer::get();
@@ -22,17 +25,6 @@ void MyPauseLayer::better_setup() {
 
     setup(params, config);
 }
-
-#if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_ANDROID)
-void MyPauseLayer::onToggleUI(CCObject* sender) {
-    PauseLayer::onToggleUI(sender);
-    if (this->m_uiHidden) {
-        m_fields->cur_assetManager.remove_all(this);
-    } else {
-        better_setup();
-    }
-}
-#endif
 
 void MyPauseLayer::setup(const Params& params, Config config) {
     const int center = calculateXOffset(config.x_offset);

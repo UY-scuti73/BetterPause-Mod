@@ -181,5 +181,5 @@ void MyPauseLayer::setup_rewards(const bool hasOrbs, const bool hasDiamonds, con
 }
 
 void MyPauseLayer::add(CCNode* child) {
-    m_fields->cur_assetManager.add_child(child, this);
+    m_fields->customContainer->addChild(child);
 }

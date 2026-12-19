@@ -1,3 +1,6 @@
+## v1.5.6
+- Changed the info screen hidden fix. Should be more fluid and work on apple/ios
+
 ## v1.5.5
 - Updated changelog because I forgot.
 
