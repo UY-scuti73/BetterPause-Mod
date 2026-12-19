@@ -23,6 +23,7 @@ void MyPauseLayer::better_setup() {
     setup(params, config);
 }
 
+#if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_ANDROID)
 void MyPauseLayer::onToggleUI(CCObject* sender) {
     PauseLayer::onToggleUI(sender);
     if (this->m_uiHidden) {
@@ -31,6 +32,7 @@ void MyPauseLayer::onToggleUI(CCObject* sender) {
         better_setup();
     }
 }
+#endif
 
 void MyPauseLayer::setup(const Params& params, Config config) {
     const int center = calculateXOffset(config.x_offset);

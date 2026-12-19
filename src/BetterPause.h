@@ -15,7 +15,10 @@ class MyPlayLayer;
 class $modify(MyPauseLayer, PauseLayer) {
     public:
     void customSetup() override;
+
+#if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_ANDROID)
     void onToggleUI(CCObject* sender);
+#endif
 
     private:
     struct Params {
