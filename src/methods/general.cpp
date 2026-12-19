@@ -2,7 +2,10 @@
 
 void MyPauseLayer::customSetup() {
     PauseLayer::customSetup();
+    better_setup();
+}
 
+void MyPauseLayer::better_setup() {
     Config config = Config();
 
     auto playLayer = PlayLayer::get();
@@ -18,6 +21,15 @@ void MyPauseLayer::customSetup() {
     }
 
     setup(params, config);
+}
+
+void MyPauseLayer::onToggleUI(CCObject* sender) {
+    PauseLayer::onToggleUI(sender);
+    if (this->m_uiHidden) {
+        m_fields->cur_assetManager.remove_all(this);
+    } else {
+        better_setup();
+    }
 }
 
 void MyPauseLayer::setup(const Params& params, Config config) {
@@ -101,7 +113,8 @@ MyPauseLayer::Params MyPauseLayer::getParams(GJGameLevel* level, PlayLayer* play
     std::string stringID = std::to_string(level->m_levelID.value());
 
     double versionVal = static_cast<double>(level->m_gameVersion)/10;
-    std::string stringUpdate = "Update: " + std::to_string(versionVal).substr(0, 3);
+    std::string versionStr = versionVal < 1 ? "<1.7" : std::to_string(versionVal).substr(0,3);
+    std::string stringUpdate = "Update: " + versionStr;
 
     params.id = stringID;
     params.update = stringUpdate;

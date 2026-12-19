@@ -10,7 +10,7 @@
 
 	"id": "bowser.betterpause",
 	"name": "Better Pause",
-	"version": "1.5.3",
+	"version": "1.5.4",
 	"developer": "BowserTheBoss",
 
 	"description": "A mod with info on the pause menu",
@@ -99,7 +99,7 @@
 		"easter_eggs": {
 			"type": "bool",
 			"name": "Easter Eggs",
-			"description": "Includes some comical easter eggs (like in my level, *wink* *wink*). The list is small right now but more will come",
+			"description": "Changes a few levels, still a work in progress",
 			"default": true
 		}
 	}

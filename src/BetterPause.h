@@ -15,6 +15,7 @@ class MyPlayLayer;
 class $modify(MyPauseLayer, PauseLayer) {
     public:
     void customSetup() override;
+    void onToggleUI(CCObject* sender);
 
     private:
     struct Params {
@@ -50,16 +51,33 @@ class $modify(MyPauseLayer, PauseLayer) {
         Config();
     };
 
+    class assetManager {
+        public:
+        std::vector<CCNode*> children;
+        void add_child(CCNode* child, PauseLayer* parent) {
+            children.push_back(child);
+            parent->addChild(child);
+        }
+        void remove_all(PauseLayer* parent) {
+            for (auto child : children) {
+                parent->removeChild(child);
+            }
+            children.clear();
+        }
+    };
+
     void setup(const Params& params, Config config);
     Params getParams(GJGameLevel* level, PlayLayer* playLayer);
 
     // Setup sections
+    void better_setup();
     void setup_difficulty(GJFeatureState feature_state, int difficulty, int stars, bool is_platformer, int offsetY, int offsetX);
     void setup_time(std::string v_time, std::string v_timeLabel, int offsetY, int offsetX);
     void setup_stats(int intDownloads, int intLikes, int offsetY, int offsetX);
     void setup_creator(std::string creatorName, int intCreatorPoints, int offsetY, int offsetX);
     void setup_id(std::string stringID, std::string stringUpdate, int offsetY, int offsetX);
     void setup_rewards(bool hasOrbs, bool hasDiamonds, std::string orbs, std::string diamonds, int offsetY, int offsetX);
+    void add(CCNode* child);
 
     // Helper functions
     int calculateXOffset(float offset);
@@ -81,6 +99,11 @@ class $modify(MyPauseLayer, PauseLayer) {
     int convertDifficulty(std::string difficulty);
 
     void checkEasterEggs(Params* params, GJGameLevel* level);
+
+    public:
+    struct Fields {
+        assetManager cur_assetManager;
+    };
 };
 
 // MyPlayLayer declaration

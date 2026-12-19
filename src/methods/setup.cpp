@@ -10,7 +10,7 @@ void MyPauseLayer::setup_difficulty(const GJFeatureState feature_state, const in
     diffSprite->updateFeatureState(feature_state);
     diffSprite->setPosition(getPosition(offsetX - 1, offsetY));
     diffSprite->setScale(0.7f);
-    this->addChild(diffSprite);
+    add(diffSprite);
 
     if (stars > 0) {
         std::string starOrMoon;
@@ -22,7 +22,7 @@ void MyPauseLayer::setup_difficulty(const GJFeatureState feature_state, const in
         const auto starSprite = CCSprite::createWithSpriteFrameName(starOrMoon.c_str());
         starSprite->setPosition(getPosition(offsetX - 6, offsetY - 22));
         starSprite->setScale(0.8f);
-        this->addChild(starSprite);
+        add(starSprite);
 
         const auto starsLabel = CCLabelBMFont::create(
             fmt::format("{}", stars).c_str(),
@@ -30,7 +30,7 @@ void MyPauseLayer::setup_difficulty(const GJFeatureState feature_state, const in
         );
         starsLabel->setPosition(getPosition(offsetX + 4, offsetY - 22));
         starsLabel->setScale(0.3f);
-        this->addChild(starsLabel);
+        add(starsLabel);
     }
 }
 
@@ -39,17 +39,17 @@ void MyPauseLayer::setup_time(const std::string v_time, const std::string v_time
     const auto timelabel = CCLabelBMFont::create("Time:", "goldFont.fnt");
     timelabel->setPosition(getPosition(offsetX, offsetY));
     timelabel->setScale(0.7f);
-    this->addChild(timelabel);
+    add(timelabel);
 
     const auto time = CCLabelBMFont::create(v_time.c_str(), "bigFont.fnt");
     time->setPosition(getPosition(offsetX, offsetY - 25));
     time->setScale(0.3f);
-    this->addChild(time);
+    add(time);
 
     const auto timePlaceholder = CCLabelBMFont::create(v_timeLabel.c_str(), "bigFont.fnt");
     timePlaceholder->setPosition(getPosition(offsetX, offsetY - 15));
     timePlaceholder->setScale(0.4f);
-    this->addChild(timePlaceholder);
+    add(timePlaceholder);
 }
 
 // Stats
@@ -57,7 +57,7 @@ void MyPauseLayer::setup_stats(const int intDownloads, const int intLikes, const
     const auto likelabel = CCLabelBMFont::create("Stats:", "goldFont.fnt");
     likelabel->setPosition(getPosition(offsetX, offsetY));
     likelabel->setScale(0.7f);
-    this->addChild(likelabel);
+    add(likelabel);
 
     const std::string strDownloads = condence(intDownloads);
     const int dowOffset = static_cast<int>(strDownloads.length()) - 1;
@@ -66,12 +66,12 @@ void MyPauseLayer::setup_stats(const int intDownloads, const int intLikes, const
     downloads->setPosition(getPosition(offsetX - (4 + dowOffset*2), offsetY - 17));
     downloads->setAnchorPoint({0.0f, 0.5f});
     downloads->setScale(0.4f);
-    this->addChild(downloads);
+    add(downloads);
 
     const auto downloadsSprite = CCSprite::createWithSpriteFrameName("GJ_downloadsIcon_001.png");
     downloadsSprite->setPosition(getPosition(offsetX - (10 + dowOffset*2), offsetY - 17));
     downloadsSprite->setScale(0.5f);
-    this->addChild(downloadsSprite);
+    add(downloadsSprite);
 
     const std::string strLikes = condence(intLikes);
     const int likeOffset = static_cast<int>(strLikes.length()) - 1;
@@ -80,14 +80,14 @@ void MyPauseLayer::setup_stats(const int intDownloads, const int intLikes, const
     likes->setPosition(getPosition(offsetX - (4 + likeOffset*2), offsetY - 30));
     likes->setAnchorPoint({0.0f, 0.5f});
     likes->setScale(0.4f);
-    this->addChild(likes);
+    add(likes);
 
     const char* spriteLocation = intLikes < 0 ? "GJ_dislikesIcon_001.png" : "GJ_likesIcon_001.png";
 
     const auto likeSprite = CCSprite::createWithSpriteFrameName(spriteLocation);
     likeSprite->setPosition(getPosition(offsetX - (10 + likeOffset*2), offsetY - 30));
     likeSprite->setScale(0.5f);
-    this->addChild(likeSprite);
+    add(likeSprite);
 }
 
 // Creator
@@ -95,12 +95,12 @@ void MyPauseLayer::setup_creator(const std::string creatorName, const int intCre
     const auto creatorlabel = CCLabelBMFont::create("Creator:", "goldFont.fnt");
     creatorlabel->setPosition(getPosition(offsetX, offsetY));
     creatorlabel->setScale(0.6f);
-    this->addChild(creatorlabel);
+    add(creatorlabel);
 
     const auto creator = CCLabelBMFont::create(creatorName.c_str(), "bigFont.fnt");
     creator->setPosition(getPosition(offsetX, offsetY - 15));
     creator->setScale(0.3f);
-    this->addChild(creator);
+    add(creator);
 
     if (intCreatorPoints > 0) {
         const std::string stringCreatorPoints = std::to_string(intCreatorPoints);
@@ -110,12 +110,12 @@ void MyPauseLayer::setup_creator(const std::string creatorName, const int intCre
         creatorPoints->setPosition(getPosition(offsetX - (1 + lengthOffset*3), offsetY - 29));
         creatorPoints->setAnchorPoint({0.0f, 0.5f});
         creatorPoints->setScale(0.4f);
-        this->addChild(creatorPoints);
+        add(creatorPoints);
 
         const auto creatorPointSprite = CCSprite::createWithSpriteFrameName("GJ_hammerIcon_001.png");
         creatorPointSprite->setPosition(getPosition(offsetX - (7 + lengthOffset*3), offsetY - 29));
         creatorPointSprite->setScale(0.5f);
-        this->addChild(creatorPointSprite);
+        add(creatorPointSprite);
     }
 }
 
@@ -124,17 +124,17 @@ void MyPauseLayer::setup_id(const std::string stringID, const std::string string
     const auto IDlabel = CCLabelBMFont::create("Level ID:", "goldFont.fnt");
     IDlabel->setPosition(getPosition(offsetX, offsetY));
     IDlabel->setScale(0.6f);
-    this->addChild(IDlabel);
+    add(IDlabel);
 
     const auto ID = CCLabelBMFont::create(stringID.c_str(), "bigFont.fnt");
     ID->setPosition(getPosition(offsetX, offsetY - 15));
     ID->setScale(0.4f);
-    this->addChild(ID);
+    add(ID);
 
     const auto update = CCLabelBMFont::create(stringUpdate.c_str(), "bigFont.fnt");
     update->setPosition(getPosition(offsetX, offsetY - 30));
     update->setScale(0.4f);
-    this->addChild(update);
+    add(update);
 }
 
 // Rewards
@@ -142,13 +142,13 @@ void MyPauseLayer::setup_rewards(const bool hasOrbs, const bool hasDiamonds, con
     const auto rewardslabel = CCLabelBMFont::create("Rewards:", "goldFont.fnt");
     rewardslabel->setPosition(getPosition(offsetX, offsetY));
     rewardslabel->setScale(0.6f);
-    this->addChild(rewardslabel);
+    add(rewardslabel);
 
     if (!hasOrbs) {
         const auto creator = CCLabelBMFont::create("N/A", "bigFont.fnt");
         creator->setPosition(getPosition(offsetX, offsetY - 15));
         creator->setScale(0.4f);
-        this->addChild(creator);
+        add(creator);
         return;
     }
 
@@ -159,12 +159,12 @@ void MyPauseLayer::setup_rewards(const bool hasOrbs, const bool hasDiamonds, con
     orbText->setPosition(getPosition(offsetX - (1 + lengthOffsetOrbs*3), offsetY - 15));
     orbText->setAnchorPoint({0.0f, 0.5f});
     orbText->setScale(0.4f);
-    this->addChild(orbText);
+    add(orbText);
 
     const auto orbSprite = CCSprite::createWithSpriteFrameName("currencyOrbIcon_001.png");
     orbSprite->setPosition(getPosition(offsetX - (7 + lengthOffsetOrbs*3), offsetY - 15));
     orbSprite->setScale(0.5f);
-    this->addChild(orbSprite);
+    add(orbSprite);
 
     if (!hasDiamonds) return;
 
@@ -172,10 +172,14 @@ void MyPauseLayer::setup_rewards(const bool hasOrbs, const bool hasDiamonds, con
     diamondText->setPosition(getPosition(offsetX - (1 + lengthOffsetDiamonds*3), offsetY - 30));
     diamondText->setAnchorPoint({0.0f, 0.5f});
     diamondText->setScale(0.4f);
-    this->addChild(diamondText);
+    add(diamondText);
 
     const auto diamondSprite = CCSprite::createWithSpriteFrameName("GJ_diamondsIcon_001.png");
     diamondSprite->setPosition(getPosition(offsetX - (7 + lengthOffsetDiamonds*3), offsetY - 30));
     diamondSprite->setScale(0.5f);
-    this->addChild(diamondSprite);
+    add(diamondSprite);
+}
+
+void MyPauseLayer::add(CCNode* child) {
+    m_fields->cur_assetManager.add_child(child, this);
 }
